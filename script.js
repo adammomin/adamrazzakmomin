@@ -43,14 +43,51 @@ if ($('#copy')) {
       $('#copy').textContent = 'Copied'
     } catch { $('#copy').textContent = 'Select the email address to copy' }
   }
-  $('form').onsubmit = event => {
-    event.preventDefault()
-    const data = new FormData(event.target)
-    location.href = 'mailto:' + email + '?subject=Portfolio%20inquiry&body=' +
-      encodeURIComponent([data.get('message'),data.get('sender'),data.get('reply')].join('\n'))
-  }
 }
-const messageField = $('textarea')
-messageField.addEventListener('input', () => {
+
+const contactForm = $('#contact form')
+const sendButton = contactForm.querySelector('button[type="submit"]')
+const sendStatus = $('#send-status')
+const fields = contactForm.querySelectorAll('input[required], textarea')
+const messageField = contactForm.elements.message
+
+contactForm.addEventListener('input', () => {
+  sendStatus.textContent = ''
   messageField.setCustomValidity(messageField.value.trim() ? '' : 'Please enter a message.')
+})
+
+contactForm.addEventListener('submit', async event => {
+  event.preventDefault()
+  if (sendButton.disabled || !contactForm.reportValidity()) return
+  const data = new FormData(contactForm)
+  if (data.get('_honey')) return
+
+  sendButton.disabled = true
+  sendButton.textContent = 'Sending...'
+  sendStatus.textContent = 'Sending your message...'
+  fields.forEach(field => field.readOnly = true)
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 20000)
+  try {
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: data,
+      signal: controller.signal
+    })
+    if (!response.ok) throw new Error('Submission failed')
+    const result = await response.json()
+    if (result.success !== true && result.success !== 'true') {
+      throw new Error('Submission not confirmed')
+    }
+    contactForm.reset()
+    sendStatus.textContent = 'Thank you! Your message has been sent directly to Adam Momin.'
+  } catch {
+    sendStatus.textContent = 'We couldn’t confirm delivery. Please use the Copy email button above to contact adammomin100@gmail.com.'
+  } finally {
+    clearTimeout(timeout)
+    fields.forEach(field => field.readOnly = false)
+    sendButton.disabled = false
+    sendButton.textContent = 'Send Message'
+  }
 })

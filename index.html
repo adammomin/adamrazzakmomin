@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://adammomin.github.io/adamrazzakmomin/assets/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Adam. R. Momin","jobTitle":"Senior QA Automation Engineer","url":"https://adammomin.github.io/adamrazzakmomin/"}</script>
 <link rel="stylesheet" href="styles.css">
-<script defer src="script.js">
+<script defer src="script.js?v=contact2">
 </script>
 </head>
 <body>
@@ -476,12 +476,15 @@ I build responsive websites and full-stack applications from scratch with <b>AI 
 <h2>Get in Touch</h2>
 <a href="mailto:adammomin100@gmail.com">adammomin100@gmail.com</a>
 <button id="copy" type="button" aria-live="polite">Copy email</button>
-<form class="card" action="mailto:adammomin100@gmail.com" method="post" enctype="text/plain">
-<label>Your name<input name="sender" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
-<label>Your email<input name="reply" type="email" autocomplete="email" required maxlength="254"></label>
+<form class="card" action="https://formsubmit.co/ajax/adammomin100@gmail.com" method="post">
+<label>Your name<input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
 <label>Message<textarea name="message" rows="5" required maxlength="1200"></textarea></label>
-<div>Review and send your message in your email app. If it doesn't open, use the address above.</div>
-<button class="primary" type="submit">Open email draft</button>
+<input type="hidden" name="_subject" value="New Resume Website Inquiry">
+<input type="hidden" name="_template" value="table">
+<label hidden>Leave this field blank<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+<button class="primary" type="submit">Send Message</button>
+<div id="send-status" role="status" aria-live="polite" aria-atomic="true"></div>
 </form>
 <a class="website" href="https://adammomin.github.io/adamrazzakmomin/">https://adammomin.github.io/adamrazzakmomin/</a>
 </section>

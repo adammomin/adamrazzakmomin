@@ -112,3 +112,4 @@ input,textarea{background:var(--bg);color:var(--ink);border:1px solid #74869b;bo
   #certifications .card div+div{margin-top:2pt}
 }
 @media print{body{line-height:1.28}#certifications{break-inside:avoid}summary{break-inside:avoid}summary small{display:inline}summary small:before{content:" / "}}
+#send-status{overflow-wrap:anywhere}#send-status:empty{margin-top:-20px}#contact button:disabled{cursor:wait}
