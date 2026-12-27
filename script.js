@@ -49,3 +49,7 @@ if ($('#copy')) {
       encodeURIComponent([data.get('message'),data.get('sender'),data.get('reply')].join('\n'))
   }
 }
+const messageField = $('textarea')
+messageField.addEventListener('input', () => {
+  messageField.setCustomValidity(messageField.value.trim() ? '' : 'Please enter a message.')
+})
