@@ -75,7 +75,30 @@ h2{font-size:14pt;margin:12pt 0 5pt;border-bottom:1px solid;break-after:avoid}
 summary{display:block;margin-top:10pt;break-after:avoid}summary small{font-size:10pt}ul{margin:4pt 0;padding-left:16pt}li{margin:2pt 0;break-inside:avoid}#contact{padding:0}#copy{display:none}
 }
 @media print{.hero .wrap,details{position:static}.sub{margin-left:8px}}
-.printEmail{display:none}
+
 form.card{margin:20px 0;grid-template-columns:minmax(0,1fr)}
 input,textarea{background:var(--bg);color:var(--ink);border:1px solid #74869b;border-radius:6px}
-@media print{.printEmail{display:block}#contact{display:none}}
+@media print{#contact{display:none}}
+
+.credentials span{font:600 18px/1.5 "Segoe UI",sans-serif;background:none;padding:0;margin:0}
+.contact-line{margin-top:14px}
+.contact-line a,.website{font-size:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.website{display:block;width:fit-content;max-width:100%}
+.hero .website{color:var(--cyan)}
+#certifications .card div{break-inside:avoid}
+#certifications .card div+div{margin-top:6px}
+@media screen{
+  h1{font-size:clamp(36px,6.2vw,83px)}
+  .credentials strong,.credentials span{display:block}
+  .credentials span{font-size:clamp(15px,1.5vw,20px)}
+  .hero .wrap{padding-top:42px;padding-bottom:90px}
+  .hero p{margin:16px 0 24px}
+  .contact-line,.website{font-size:clamp(14px,1.15vw,16px)}
+  .contact-line a{white-space:nowrap}
+}
+@media print{
+  .credentials strong,.credentials span{font:bold 11pt Arial;display:inline}
+  .contact-line{margin-top:3pt}
+  #certifications .card div+div{margin-top:2pt}
+}
+@media print{body{line-height:1.28}#certifications{break-inside:avoid}summary{break-inside:avoid}summary small{display:inline}summary small:before{content:" / "}}
