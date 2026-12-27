@@ -42,6 +42,16 @@ strong{font-size:clamp(21px,2.4vw,34px);color:var(--cyan);line-height:1.3;letter
 .metrics b{color:var(--ink);font-size:19px}
 .metrics svg,.card svg{color:var(--blue);width:32px;height:32px}
 section{padding-top:58px;scroll-margin-top:75px}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:has(#ai-skills:target){scroll-behavior:smooth}
+}
+@media(min-width:1180px){
+  header nav{gap:clamp(10px,1vw,18px);padding-inline:8px;white-space:nowrap}
+}
+@media(max-width:1179px){
+  nav.open{max-height:calc(100dvh - 77px);overflow-y:auto}
+}
+@media print{#ai-skills{display:none}}
 h2,h3,summary{color:var(--ink);margin:0 0 18px}
 h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em}
 h2:before{content:'';display:inline-block;width:5px;height:.85em;margin-right:14px;background:#0284c7;border-radius:3px}

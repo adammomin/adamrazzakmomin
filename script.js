@@ -3,6 +3,7 @@ const menu = $('#menu')
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', open)
   $('#links').classList.toggle('open', open)
+  if (open) $('#links a').focus()
 }
 menu.onclick = () => toggleMenu(!$('#links').classList.contains('open'))
 $('#links').onclick = () => toggleMenu(false)
